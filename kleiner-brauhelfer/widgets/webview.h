@@ -5,7 +5,7 @@
   #include <QWebEngineView>
   #include <QWebEnginePage>
 #else
-  #include <QTextBrowser>
+  #include "qlitehtmlwidget.h"
 #endif
 
 #ifdef QT_WEBENGINECORE_LIB
@@ -27,7 +27,7 @@ private:
 #ifdef QT_WEBENGINECORE_LIB
 class WebView : public QWebEngineView
 #else
-class WebView : public QTextBrowser
+class WebView : public QLiteHtmlWidget
 #endif
 {
     Q_OBJECT

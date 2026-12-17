@@ -5,6 +5,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QLoggingCategory>
+#include <QFile>
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 9, 0))
 #include <QOperatingSystemVersion>
 #endif
@@ -68,9 +69,17 @@ WebView::~WebView()
 #else
 
 WebView::WebView(QWidget* parent) :
-    QTextBrowser(parent)
+    QLiteHtmlWidget(parent)
 {
     setContextMenuPolicy(Qt::NoContextMenu);
+
+    setResourceHandler([this](const QUrl &url) {
+        QByteArray data;
+        QFile file(QFileInfo(mTemplateFile).absolutePath() + url.toString());
+        if (file.open(QIODevice::ReadOnly))
+            data = file.readAll();
+        return data;
+    });
 }
 
 WebView::WebView::~WebView()
@@ -84,7 +93,7 @@ void WebView::setLinksExternal(bool external)
   #ifdef QT_WEBENGINECORE_LIB
     static_cast<WebPage*>(page())->setLinksExternal(external);
   #else
-    setOpenExternalLinks(external);
+    //setOpenExternalLinks(external);
   #endif
 }
 

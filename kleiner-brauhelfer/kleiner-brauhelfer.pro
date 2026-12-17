@@ -1,9 +1,8 @@
 !versionAtLeast(QT_VERSION, 6.10.0):error("Use at least Qt 6.10.0")
 
-QT += core sql gui widgets svg svgwidgets xml
+QT += core sql gui widgets quick svg svgwidgets xml
 QT += printsupport
 QT += network
-QT += webenginewidgets
 
 ORGANIZATION = kleiner-brauhelfer
 TARGET = kleiner-brauhelfer-2
@@ -32,6 +31,13 @@ DEPENDPATH += $$PWD/../kleiner-brauhelfer-core
 DEFINES += KLEINERBRAUHELFERCORE_LIBRARY_STATIC
 win32: PRE_TARGETDEPS += $$OUT_PWD/../bin/kleiner-brauhelfer-core.lib
 unix: PRE_TARGETDEPS += $$OUT_PWD/../bin/libkleiner-brauhelfer-core.a
+
+LIBS += -L$$OUT_PWD/../bin/ -lqlitehtml
+INCLUDEPATH += $$PWD/../qlitehtml
+DEPENDPATH += $$PWD/../qlitehtml
+DEFINES += QLITEHTML_STATIC_LIBRARY
+win32: PRE_TARGETDEPS += $$OUT_PWD/../bin/qlitehtml.lib
+unix: PRE_TARGETDEPS += $$OUT_PWD/../bin/libqlitehtml.a
 
 SOURCES += \
     main.cpp \
